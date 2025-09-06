@@ -1,0 +1,84 @@
+{% extends 'builder/base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="hero-section mb-5">
+    <div class="container">
+        <h1 class="display-4">Create Professional Resumes in Minutes</h1>
+        <p class="lead">Build your perfect resume with our easy-to-use resume builder and land your dream job.</p>
+        {% if user.is_authenticated %}
+            <a href="{% url 'resume_create' %}" class="btn btn-primary btn-lg mt-3">Create Your Resume</a>
+        {% else %}
+            <a href="{% url 'register' %}" class="btn btn-primary btn-lg mt-3">Get Started for Free</a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="container">
+    <div class="row text-center mb-5">
+        <div class="col-md-4">
+            <div class="card border-0">
+                <div class="card-body">
+                    <i class="fas fa-magic fa-3x text-primary mb-3"></i>
+                    <h3>Easy to Use</h3>
+                    <p>Create a professional resume in minutes with our intuitive builder.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0">
+                <div class="card-body">
+                    <i class="fas fa-file-pdf fa-3x text-primary mb-3"></i>
+                    <h3>Download as PDF</h3>
+                    <p>Download your resume as a PDF and print it or share it online.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0">
+                <div class="card-body">
+                    <i class="fas fa-palette fa-3x text-primary mb-3"></i>
+                    <h3>Multiple Templates</h3>
+                    <p>Choose from various professionally designed templates.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-md-8 mx-auto text-center">
+            <h2>How It Works</h2>
+            <div class="row mt-4">
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <span class="badge bg-primary rounded-circle p-2 mb-3">1</span>
+                            <h4>Create an Account</h4>
+                            <p>Sign up for free in just a few seconds.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <span class="badge bg-primary rounded-circle p-2 mb-3">2</span>
+                            <h4>Build Your Resume</h4>
+                            <p>Fill in your details using our simple form.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <span class="badge bg-primary rounded-circle p-2 mb-3">3</span>
+                            <h4>Download & Apply</h4>
+                            <p>Download your resume and start applying for jobs.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

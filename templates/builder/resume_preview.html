@@ -1,0 +1,101 @@
+{% extends 'builder/base.html' %}
+
+{% block title %}Preview - {{ resume.title }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Preview: {{ resume.title }}</h2>
+    <div>
+        <a href="{% url 'resume_edit' resume.pk %}" class="btn btn-outline-secondary">
+            <i class="fas fa-edit"></i> Edit
+        </a>
+        <a href="{% url 'resume_download' resume.pk %}" class="btn btn-primary">
+            <i class="fas fa-download"></i> Download PDF
+        </a>
+    </div>
+</div>
+
+<div class="card mb-5">
+    <div class="card-body">
+        <!-- Resume Content -->
+        <div class="resume-content">
+            <div class="text-center mb-4">
+                <h1>{{ resume.full_name }}</h1>
+                <p class="lead">{{ resume.email }} | {{ resume.phone }} | {{ resume.address }}</p>
+            </div>
+            
+            <hr>
+            
+            {% if resume.objective %}
+            <div class="mb-4">
+                <h3>Objective</h3>
+                <p>{{ resume.objective }}</p>
+            </div>
+            {% endif %}
+            
+            {% if education_list %}
+            <div class="mb-4">
+                <h3>Education</h3>
+                {% for edu in education_list %}
+                <div class="mb-3">
+                    <h5>{{ edu.degree }}, {{ edu.institution }} ({{ edu.year }})</h5>
+                    <p>{{ edu.description }}</p>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            
+            {% if experience_list %}
+            <div class="mb-4">
+                <h3>Experience</h3>
+                {% for exp in experience_list %}
+                <div class="mb-3">
+                    <h5>{{ exp.job_title }}, {{ exp.company }} ({{ exp.duration }})</h5>
+                    <p>{{ exp.description }}</p>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            
+            {% if skills_list %}
+            <div class="mb-4">
+                <h3>Skills</h3>
+                <p>{{ skills_list|join:", " }}</p>
+            </div>
+            {% endif %}
+            
+            {% if projects_list %}
+            <div class="mb-4">
+                <h3>Projects</h3>
+                {% for proj in projects_list %}
+                <div class="mb-3">
+                    <h5>{{ proj.name }} ({{ proj.technologies }})</h5>
+                    <p>{{ proj.description }}</p>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            
+            {% if certifications_list %}
+            <div class="mb-4">
+                <h3>Certifications</h3>
+                {% for cert in certifications_list %}
+                <div class="mb-2">
+                    <h5>{{ cert.name }}, {{ cert.issuer }} ({{ cert.year }})</h5>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="text-center">
+    <a href="{% url 'dashboard' %}" class="btn btn-secondary me-2">
+        <i class="fas fa-arrow-left"></i> Back to Dashboard
+    </a>
+    <a href="{% url 'resume_download' resume.pk %}" class="btn btn-primary">
+        <i class="fas fa-download"></i> Download PDF
+    </a>
+</div>
+{% endblock %}
